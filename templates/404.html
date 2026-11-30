@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Страница не найдена — Old Rebel{% endblock %}
+{% block meta_description %}Страница не найдена. Вернитесь на главную Old Rebel — энциклопедии Harley-Davidson Dyna.{% endblock %}
+
+{% block content %}
+
+<div class="notfound-wrap">
+
+    <div class="notfound-code">404</div>
+    <h2 class="notfound-title">ДОРОГА ЗАКОНЧИЛАСЬ</h2>
+    <p class="notfound-text">
+        Такой страницы нет. Возможно, адрес изменился, ссылка устарела или ты свернул не туда.
+        Бывает. Главное — не глушить мотор.
+    </p>
+
+    <div class="notfound-actions">
+        <a href="{% url 'index' %}" class="btn-fill notfound-btn">НА ГЛАВНУЮ</a>
+        <a href="{% url 'models' %}" class="btn-fill notfound-btn">МОДЕЛЬНЫЙ РЯД</a>
+        <a href="{% url 'history' %}" class="btn-fill notfound-btn">ИСТОРИЯ</a>
+    </div>
+
+    <p class="notfound-hint">
+        Или загляни в <a href="{% url 'comparison_list' %}">сравнительные материалы</a>
+        и <a href="{% url 'soa' %}">статьи о «Сынах Анархии»</a>.
+    </p>
+
+</div>
+
+{% endblock %}

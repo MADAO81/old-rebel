@@ -79,7 +79,7 @@
     <header class="rebel-header">
         <div class="skull-row">
             {% for i in "1234567890123" %}
-                <img src="{% static 'img/skull.svg' %}" alt="Череп" class="skull-icon">
+                <img src="{% static 'img/skull.svg' %}" alt="" class="skull-icon">
             {% endfor %}
         </div>
         <a href="{% url 'index' %}">
@@ -96,7 +96,6 @@
             <a href="{% url 'models' %}">Модели</a>
             <a href="{% url 'comparison_list' %}">Сравнительные материалы</a>
             <a href="{% url 'soa' %}">Сыны Анархии</a>
-            <a href="{% url 'blog_index' %}">Блог</a>
             <a href="{% url 'contact' %}">Контакты</a>
         </nav>
     </header>
@@ -111,7 +110,7 @@
     <footer class="rebel-footer">
         <div class="footer-links">
             <div>
-                <img src="{% static 'img/skull.svg' %}" alt="Skull" class="skull-icon footer-skull-small">
+                <img src="{% static 'img/skull.svg' %}" alt="" class="skull-icon footer-skull-small">
             </div>
             <div>
                 <a href="/" class="footer-brand">OLD REBEL</a>
@@ -143,15 +142,15 @@
     </footer>
 
     <!-- COOKIE-БАННЕР -->
-    <div id="cookieBanner" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #0d0e0f; border-top: 2px solid #b22222; padding: 20px; z-index: 9999; box-shadow: 0 -5px 30px rgba(0,0,0,0.7);">
-        <div style="max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px;">
-            <div style="flex: 1; min-width: 280px; color: #aaa; font-size: 0.9rem; line-height: 1.5;">
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-banner-inner">
+            <div class="cookie-banner-text">
                 Мы используем cookie-файлы для работы сайта и анализа посещаемости. Нажимая «Принять», вы соглашаетесь с обработкой данных в соответствии с
-                <a href="/privacy/" style="color: #b22222; text-decoration: underline;">Политикой конфиденциальности</a>.
+                <a href="{% url 'privacy' %}">Политикой конфиденциальности</a>.
             </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button id="cookieAccept" style="padding: 10px 24px; background: #b22222; color: #fff; border: none; border-radius: 4px; font-family: 'Impact', sans-serif; letter-spacing: 1px; font-size: 0.95rem; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#ff3333';" onmouseout="this.style.background='#b22222';">ПРИНЯТЬ</button>
-                <button id="cookieReject" style="padding: 10px 24px; background: transparent; color: #888; border: 1px solid #444; border-radius: 4px; font-family: 'Impact', sans-serif; letter-spacing: 1px; font-size: 0.95rem; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.color='#fff'; this.style.borderColor='#888';" onmouseout="this.style.color='#888'; this.style.borderColor='#444';">ОТКЛОНИТЬ</button>
+            <div class="cookie-banner-actions">
+                <button id="cookieAccept" class="cookie-btn cookie-btn-accept">ПРИНЯТЬ</button>
+                <button id="cookieReject" class="cookie-btn cookie-btn-reject">ОТКЛОНИТЬ</button>
             </div>
         </div>
     </div>

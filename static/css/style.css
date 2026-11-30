@@ -2080,7 +2080,7 @@ body:not([data-theme="light"]) .quote-block {
 .theme-switch input:checked + .theme-slider:before { transform: translateX(24px); content: "🌙"; }
 
 @media (max-width: 768px) { .theme-toggle-wrapper { right: 12px; bottom: 60px; padding: 8px 12px; } .theme-toggle-text { font-size: 0.75rem; } }
-@media (hover: none) { .theme-toggle-wrapper { display: none !important; } }
+@media (hover: none) { .theme-toggle-wrapper { right: 12px; bottom: 12px; padding: 8px 12px; } .theme-toggle-text { font-size: 0.75rem; } }
 
 /* Черепа в светлой теме (Вариант Б — фильтр) */
 [data-theme="light"] .skull-icon {
@@ -2185,4 +2185,182 @@ body:not([data-theme="light"]) .quote-block {
 [data-theme="light"] .skull-cursor img {
     /* Тот же фильтр, что и у черепов, чтобы цвет совпадал */
     filter: brightness(0) saturate(100%) invert(18%) sepia(89%) saturate(2474%) hue-rotate(345deg) brightness(84%) contrast(97%) !important;
+}
+
+/* === ХЛЕБНЫЕ КРОШКИ === */
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    font-size: 0.85rem;
+    color: var(--color-text-faint);
+    margin-bottom: 20px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.breadcrumbs a {
+    color: var(--color-red);
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs-sep {
+    color: var(--color-text-faint);
+}
+
+.breadcrumbs-current {
+    color: var(--color-text-muted);
+}
+
+/* === COOKIE-БАННЕР === */
+.cookie-banner {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    padding: 18px 20px;
+    background: var(--color-bg-card);
+    border-top: 2px solid var(--color-red);
+    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cookie-banner-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.cookie-banner-text {
+    flex: 1;
+    min-width: 280px;
+    color: var(--color-text-dim);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.cookie-banner-text a {
+    color: var(--color-red);
+    text-decoration: underline;
+}
+
+.cookie-banner-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cookie-btn {
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-family: var(--font-impact);
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.cookie-btn-accept {
+    background: var(--color-red);
+    color: #fff;
+    border: 1px solid var(--color-red);
+}
+
+.cookie-btn-accept:hover {
+    background: var(--color-red-bright);
+    border-color: var(--color-red-bright);
+}
+
+.cookie-btn-reject {
+    background: transparent;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+}
+
+.cookie-btn-reject:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+}
+
+[data-theme="light"] .cookie-banner {
+    box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* === СТРАНИЦА 404 === */
+.notfound-wrap {
+    max-width: 720px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.notfound-code {
+    font-family: var(--font-impact);
+    font-size: 9rem;
+    line-height: 1;
+    letter-spacing: 10px;
+    color: var(--color-red);
+    opacity: 0.18;
+}
+
+.notfound-title {
+    font-family: var(--font-impact);
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    color: var(--color-red);
+    margin: 10px 0 15px;
+}
+
+.notfound-text {
+    max-width: 520px;
+    margin: 0 auto 30px;
+    color: var(--color-text-dim);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.notfound-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border: 2px solid var(--color-red);
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: var(--font-impact);
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+}
+
+.notfound-hint {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.notfound-hint a {
+    color: var(--color-red);
+}
+
+@media (max-width: 480px) {
+    .notfound-wrap { margin: 30px auto; }
+    .notfound-code { font-size: 6rem; letter-spacing: 4px; }
+    .notfound-title { font-size: 1.6rem; letter-spacing: 3px; }
+    .cookie-banner { padding: 14px; }
+    .cookie-btn { padding: 9px 18px; font-size: 0.85rem; }
 }
