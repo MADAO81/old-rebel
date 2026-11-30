@@ -76,6 +76,9 @@
         </label>
     </div>
 
+    <!-- КНОПКА НАВЕРХ -->
+    <button id="backToTop" class="back-to-top" aria-label="Наверх" title="Наверх">↑</button>
+
     <!-- ШАПКА -->
     <header class="rebel-header">
         <div class="skull-row">
@@ -503,6 +506,33 @@
                     document.documentElement.removeAttribute('data-theme');
                     localStorage.setItem('theme', 'dark');
                 }
+            });
+        })();
+    </script>
+
+    <script>
+        // === КНОПКА НАВЕРХ ===
+        (function() {
+            var btn = document.getElementById('backToTop');
+            if (!btn) return;
+
+            var visible = false;
+
+            function update() {
+                var y = window.scrollY || document.documentElement.scrollTop || 0;
+                var need = y > 700;
+                if (need !== visible) {
+                    visible = need;
+                    btn.classList.toggle('visible', need);
+                }
+            }
+
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+
+            btn.addEventListener('click', function() {
+                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
             });
         })();
     </script>
