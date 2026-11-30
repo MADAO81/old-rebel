@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /static/
+Disallow: /search/
 Allow: /
 
 Sitemap: https://old-rebel.com/sitemap.xml

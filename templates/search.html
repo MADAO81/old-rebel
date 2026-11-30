@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Поиск — Old Rebel{% endblock %}
+{% block meta_description %}Поиск по сайту Old Rebel: модели Harley-Davidson Dyna, сравнительные материалы и статьи о «Сынах Анархии».{% endblock %}
+{% block meta_robots %}noindex, follow{% endblock %}
+
+{% block content %}
+
+<div class="search-page">
+
+    {% include 'breadcrumbs.html' with breadcrumbs=breadcrumbs %}
+
+    <div class="page-header">
+        <h2 class="page-title">ПОИСК</h2>
+        <p class="page-subtitle">Модели, сравнительные материалы и статьи</p>
+        <div class="page-divider"></div>
+    </div>
+
+    <form class="search-form-big" action="{% url 'search' %}" method="get" role="search">
+        <input type="search" name="q" value="{{ query }}" placeholder="Например: Fat Bob, FXR, рули, Sturgis" aria-label="Поисковый запрос" autofocus>
+        <button type="submit">НАЙТИ</button>
+    </form>
+
+    {% if query %}
+
+        <p class="search-summary">
+            {% if total %}
+                Найдено {{ total }} — по запросу «{{ query }}»
+            {% else %}
+                По запросу «{{ query }}» ничего не нашлось. Попробуй короче или другими словами.
+            {% endif %}
+        </p>
+
+        {% if bikes_found %}
+        <section class="search-section">
+            <h3 class="search-section-title">Модели</h3>
+            <ul class="search-list">
+                {% for bike in bikes_found %}
+                <li>
+                    <a class="search-item-title" href="{% url 'bike_detail' bike.slug %}">{{ bike.name }} ({{ bike.code }})</a>
+                    <span class="search-meta">{{ bike.years }}</span>
+                    <p class="search-snippet">{{ bike.description|striptags|truncatechars:170 }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if articles_found %}
+        <section class="search-section">
+            <h3 class="search-section-title">Сравнительные материалы</h3>
+            <ul class="search-list">
+                {% for article in articles_found %}
+                <li>
+                    <a class="search-item-title" href="{% url 'comparison_detail' article.slug %}">{{ article.title }}</a>
+                    <p class="search-snippet">{{ article.preview|truncatechars:170 }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if soa_found %}
+        <section class="search-section">
+            <h3 class="search-section-title">Сыны Анархии</h3>
+            <ul class="search-list">
+                {% for page in soa_found %}
+                <li>
+                    <a class="search-item-title" href="{{ page.url }}">{{ page.title }}</a>
+                    <span class="search-meta">{{ page.hint }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if posts_found %}
+        <section class="search-section">
+            <h3 class="search-section-title">Блог</h3>
+            <ul class="search-list">
+                {% for post in posts_found %}
+                <li>
+                    <a class="search-item-title" href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a>
+                    <span class="search-meta">{{ post.created_at|date:"d.m.Y" }}</span>
+                    <p class="search-snippet">{{ post.preview|truncatechars:170 }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+    {% else %}
+
+        <div class="search-empty">
+            <p class="search-empty-text">Введи слово — и я поищу по моделям, статьям и материалам сайта.</p>
+            <p class="search-empty-hint">Часто ищут:</p>
+            <div class="search-quick">
+                <a href="{% url 'search' %}?q=Fat+Bob">Fat Bob</a>
+                <a href="{% url 'search' %}?q=Low+Rider">Low Rider</a>
+                <a href="{% url 'search' %}?q=Street+Bob">Street Bob</a>
+                <a href="{% url 'search' %}?q=FXR">FXR</a>
+                <a href="{% url 'search' %}?q=Sturgis">Sturgis</a>
+                <a href="{% url 'search' %}?q=рули">Рули</a>
+                <a href="{% url 'search' %}?q=Twin+Cam">Twin Cam</a>
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

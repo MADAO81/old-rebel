@@ -7,7 +7,7 @@ from pages.views import (
     index, about, history, models_list, comparison_list, comparison_detail,
     soa, legal, sources, bike_detail, contact, contact_submit,
     soa_jax, soa_clay, soa_tig, soa_chibs, soa_juice, soa_happy, soa_opie,
-    sitemap_view, privacy, cookie_consent_submit,
+    sitemap_view, privacy, cookie_consent_submit, search,
 )
 
 urlpatterns = [
@@ -37,6 +37,7 @@ urlpatterns = [
     path('sources/', sources, name='sources'),
     path('contact/', contact, name='contact'),
     path('contact/submit/', contact_submit, name='contact_submit'),
+    path('search/', search, name='search'),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
     path('sitemap.xml', sitemap_view, name='sitemap'),
 ]

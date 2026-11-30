@@ -10,6 +10,7 @@
     <!-- SEO МЕТА-ТЕГИ -->
     <meta name="description" content="{% block meta_description %}Энциклопедия Harley-Davidson Dyna и её предшественников: история, модели, характеристики, фото. Некоммерческий проект Old Rebel.{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}Harley-Davidson, Dyna, мотоциклы, Super Glide, Fat Bob, Low Rider, Street Bob, FXR, энциклопедия, история, Old Rebel{% endblock %}">
+    <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
     <meta name="author" content="Евгений Че">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
     <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
@@ -98,6 +99,12 @@
             <a href="{% url 'soa' %}">Сыны Анархии</a>
             <a href="{% url 'contact' %}">Контакты</a>
         </nav>
+
+        <!-- ПОИСК -->
+        <form class="site-search" action="{% url 'search' %}" method="get" role="search">
+            <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Поиск по сайту" aria-label="Поиск по сайту">
+            <button type="submit" aria-label="Найти">НАЙТИ</button>
+        </form>
     </header>
 
     <!-- КОНТЕНТ -->
@@ -136,7 +143,7 @@
 
         <div class="skull-row" style="margin-top: 20px;">
     {% for i in "1234567890123" %}
-        <img src="{% static 'img/skull.svg' %}" alt="Череп" class="skull-icon footer-skull-row">
+        <img src="{% static 'img/skull.svg' %}" alt="" class="skull-icon footer-skull-row">
     {% endfor %}
         </div>
     </footer>

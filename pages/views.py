@@ -2,12 +2,14 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.conf import settings
+from django.db.models import Q
 from django.http import HttpResponse, JsonResponse
 from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 import requests
 from .models import ComparisonArticle, ContactMessage, CookieConsent
 from bikes.models import Bike
+from blog.models import Post
 
 
 def get_client_ip(request):
@@ -394,3 +396,107 @@ def sitemap_view(request):
         'comparison_articles': comparison_articles,
     })
     return HttpResponse(xml, content_type='application/xml')
+
+
+# === ПОИСК ПО САЙТУ ===
+
+# Статьи о «Сынах Анархии» — статические страницы, ищем по ключевым словам
+SOA_PAGES = [
+    {
+        'title': 'Джекс Теллер',
+        'url': '/soa/jax-teller/',
+        'hint': '2003 FXDX Dyna Super Glide Sport',
+        'keywords': 'джекс теллер jax teller fxd x dyna super glide sport 2003 сыны анархии soa',
+    },
+    {
+        'title': 'Клэй Морроу',
+        'url': '/soa/clay-morrow/',
+        'hint': '2008 Dyna Super Glide',
+        'keywords': 'клэй морроу clay morrow dyna super glide 2008 сыны анархии soa',
+    },
+    {
+        'title': 'Тиг Трейгер',
+        'url': '/soa/tig-trager/',
+        'hint': '2006 FXDBI Dyna Street Bob',
+        'keywords': 'тиг трейгер tig trager fxdb street bob 2006 сыны анархии soa',
+    },
+    {
+        'title': 'Чибс Телфорд',
+        'url': '/soa/chibs-telford/',
+        'hint': '2006 FXDBI Dyna Street Bob',
+        'keywords': 'чибс телфорд chibs telford street bob 2006 сыны анархии soa',
+    },
+    {
+        'title': 'Шустрый (Джуис Ортис)',
+        'url': '/soa/juice-ortiz/',
+        'hint': '2007 Dyna Street Bob, Twin Cam 110',
+        'keywords': 'шустрый джуис ортис juice ortiz street bob 2007 twin cam 110 сыны анархии soa',
+    },
+    {
+        'title': 'Хэппи Лоумен',
+        'url': '/soa/happy-lowman/',
+        'hint': '2011 Dyna Street Bob',
+        'keywords': 'хэппи лоумен happy lowman street bob 2011 сыны анархии soa',
+    },
+    {
+        'title': 'Оппи Уинстон',
+        'url': '/soa/opie-winston/',
+        'hint': '2001 Dyna Super Glide Sport',
+        'keywords': 'оппи уинстон opie winston super glide sport 2001 сыны анархии soa',
+    },
+]
+
+
+def search(request):
+    query = (request.GET.get('q') or '').strip()
+
+    bikes_found = []
+    articles_found = []
+    posts_found = []
+    soa_found = []
+
+    if query:
+        bikes_found = Bike.objects.filter(
+            Q(name__icontains=query)
+            | Q(code__icontains=query)
+            | Q(years__icontains=query)
+            | Q(engine__icontains=query)
+            | Q(description__icontains=query)
+        ).order_by('years')[:30]
+
+        articles_found = ComparisonArticle.objects.filter(
+            Q(title__icontains=query)
+            | Q(preview__icontains=query)
+            | Q(content__icontains=query)
+        ).order_by('order')[:20]
+
+        posts_found = Post.objects.filter(is_published=True).filter(
+            Q(title__icontains=query)
+            | Q(preview__icontains=query)
+            | Q(content__icontains=query)
+        )[:20]
+
+        needle = query.lower()
+        soa_found = [
+            page for page in SOA_PAGES
+            if needle in page['title'].lower() or needle in page['keywords'].lower()
+        ]
+
+    total = (
+        len(bikes_found)
+        + len(articles_found)
+        + len(posts_found)
+        + len(soa_found)
+    )
+
+    breadcrumbs = [{'name': 'Поиск', 'url': ''}]
+
+    return render(request, 'search.html', {
+        'query': query,
+        'total': total,
+        'bikes_found': bikes_found,
+        'articles_found': articles_found,
+        'posts_found': posts_found,
+        'soa_found': soa_found,
+        'breadcrumbs': breadcrumbs,
+    })

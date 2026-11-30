@@ -15,6 +15,11 @@
         Бывает. Главное — не глушить мотор.
     </p>
 
+    <form class="search-form-big" action="{% url 'search' %}" method="get" role="search">
+        <input type="search" name="q" placeholder="Поиск по сайту" aria-label="Поиск по сайту">
+        <button type="submit">НАЙТИ</button>
+    </form>
+
     <div class="notfound-actions">
         <a href="{% url 'index' %}" class="btn-fill notfound-btn">НА ГЛАВНУЮ</a>
         <a href="{% url 'models' %}" class="btn-fill notfound-btn">МОДЕЛЬНЫЙ РЯД</a>
