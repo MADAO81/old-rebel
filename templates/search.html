@@ -38,7 +38,7 @@
             <ul class="search-list">
                 {% for bike in bikes_found %}
                 <li>
-                    <a class="search-item-title" href="{% url 'bike_detail' bike.slug %}">{{ bike.name }} ({{ bike.code }})</a>
+                    <a class="search-item-title" href="{% url 'bike_detail' bike.slug %}">{{ bike.name }}</a>
                     <span class="search-meta">{{ bike.years }}</span>
                     <p class="search-snippet">{{ bike.description|striptags|truncatechars:170 }}</p>
                 </li>

@@ -456,27 +456,34 @@ def search(request):
     soa_found = []
 
     if query:
-        bikes_found = Bike.objects.filter(
+        needle = query.lower()
+
+        bikes_found = list(Bike.objects.filter(
             Q(name__icontains=query)
             | Q(code__icontains=query)
             | Q(years__icontains=query)
             | Q(engine__icontains=query)
             | Q(description__icontains=query)
-        ).order_by('years')[:30]
+        ).order_by('years')[:30])
+        bikes_found.sort(
+            key=lambda bike: 0 if needle in bike.name.lower() or needle in bike.code.lower() else 1
+        )
 
-        articles_found = ComparisonArticle.objects.filter(
+        articles_found = list(ComparisonArticle.objects.filter(
             Q(title__icontains=query)
             | Q(preview__icontains=query)
             | Q(content__icontains=query)
-        ).order_by('order')[:20]
+        ).order_by('order')[:20])
+        articles_found.sort(
+            key=lambda article: 0 if needle in article.title.lower() else 1
+        )
 
-        posts_found = Post.objects.filter(is_published=True).filter(
+        posts_found = list(Post.objects.filter(is_published=True).filter(
             Q(title__icontains=query)
             | Q(preview__icontains=query)
             | Q(content__icontains=query)
-        )[:20]
+        )[:20])
 
-        needle = query.lower()
         soa_found = [
             page for page in SOA_PAGES
             if needle in page['title'].lower() or needle in page['keywords'].lower()
