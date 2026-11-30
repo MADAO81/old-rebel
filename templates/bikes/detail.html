@@ -3,6 +3,11 @@
 
 {% block title %}{{ bike.name }} — Old Rebel{% endblock %}
 
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ bike.name }} ({{ bike.code }}) — Old Rebel{% endblock %}
+{% block og_description %}{{ bike.description|striptags|truncatechars:180 }}{% endblock %}
+{% block og_image %}https://old-rebel.com{% if bike.image %}{{ bike.image.url }}{% else %}{% static 'img/og-cover.jpg' %}{% endif %}{% endblock %}
+
 {% block content %}
 
 <div style="max-width: 900px; margin: 0 auto; padding: 20px;">

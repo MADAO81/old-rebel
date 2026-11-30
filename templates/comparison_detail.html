@@ -3,6 +3,10 @@
 
 {% block title %}{{ article.title }} — Old Rebel{% endblock %}
 
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ article.title }} — Old Rebel{% endblock %}
+{% block og_description %}{{ article.preview|truncatechars:180 }}{% endblock %}
+
 {% block content %}
 
 <div style="max-width: 800px; margin: 0 auto; padding: 20px;">

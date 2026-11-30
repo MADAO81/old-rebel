@@ -11,6 +11,18 @@
     <meta name="description" content="{% block meta_description %}Энциклопедия Harley-Davidson Dyna и её предшественников: история, модели, характеристики, фото. Некоммерческий проект Old Rebel.{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}Harley-Davidson, Dyna, мотоциклы, Super Glide, Fat Bob, Low Rider, Street Bob, FXR, энциклопедия, история, Old Rebel{% endblock %}">
     <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
+
+    <!-- ПРЕВЬЮ ДЛЯ СОЦСЕТЕЙ И МЕССЕНДЖЕРОВ -->
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:site_name" content="Old Rebel">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="{% block og_title %}Old Rebel — энциклопедия Harley-Davidson Dyna{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}История, модели, характеристики и фотографии Harley-Davidson Dyna и её предшественников. Некоммерческий проект.{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="{% block og_image %}https://old-rebel.com{% static 'img/og-cover.jpg' %}{% endblock %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="author" content="Евгений Че">
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
     <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
