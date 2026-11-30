@@ -2551,6 +2551,16 @@ body:not([data-theme="light"]) .quote-block {
     box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.12);
 }
 
+/* === HONEYPOT (ловушка для спам-ботов) === */
+.form-honeypot {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 /* === СТРАНИЦА 404 === */
 .notfound-wrap {
     max-width: 720px;

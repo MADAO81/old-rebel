@@ -6,6 +6,7 @@ from django.db.models import Q
 from django.http import HttpResponse, JsonResponse
 from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
+import threading
 import requests
 from .models import ComparisonArticle, ContactMessage, CookieConsent
 from bikes.models import Bike
@@ -23,7 +24,7 @@ def get_client_ip(request):
 
 
 def send_telegram_notification(name, email, message):
-    """Отправляет уведомление в Telegram о новом сообщении."""
+    """Отправляет уведомление в Telegram о новом сообщении, не задерживая ответ."""
     token = settings.TELEGRAM_BOT_TOKEN
     chat_id = settings.TELEGRAM_CHAT_ID
 
@@ -38,13 +39,20 @@ def send_telegram_notification(name, email, message):
         f'📝 Сообщение:\n{message}'
     )
 
-    try:
-        url = f'https://api.telegram.org/bot{token}/sendMessage'
-        response = requests.post(url, data={'chat_id': chat_id, 'text': text}, timeout=10)
-        if response.status_code != 200:
-            print(f'TELEGRAM ERROR: {response.text}')
-    except Exception as e:
-        print(f'TELEGRAM ERROR: {e}')
+    def _send():
+        try:
+            url = f'https://api.telegram.org/bot{token}/sendMessage'
+            response = requests.post(
+                url,
+                data={'chat_id': chat_id, 'text': text},
+                timeout=5,
+            )
+            if response.status_code != 200:
+                print(f'TELEGRAM ERROR: {response.text}')
+        except Exception as e:
+            print(f'TELEGRAM ERROR: {e}')
+
+    threading.Thread(target=_send, daemon=True).start()
 
 
 def index(request):
@@ -247,25 +255,43 @@ def contact(request):
 
 
 def contact_submit(request):
-    if request.method == 'POST':
-        name = request.POST.get('name')
-        email = request.POST.get('email')
-        message = request.POST.get('message')
-        consent = request.POST.get('consent')
+    if request.method != 'POST':
+        return redirect('contact')
 
-        # Проверка согласия на обработку ПДн
-        if not consent:
-            messages.error(request, 'Необходимо согласие на обработку персональных данных.')
-            return redirect('contact')
-
-        # Сохраняем в базу данных
-        ContactMessage.objects.create(name=name, email=email, message=message)
-
-        # Отправляем уведомление в Telegram
-        send_telegram_notification(name, email, message)
-
+    # Honeypot: боты заполняют скрытое поле, люди его не видят
+    if request.POST.get('website'):
         messages.success(request, 'Сообщение отправлено! Мы ответим вам в ближайшее время.')
         return redirect('contact')
+
+    name = (request.POST.get('name') or '').strip()
+    email = (request.POST.get('email') or '').strip()
+    message = (request.POST.get('message') or '').strip()
+    consent = request.POST.get('consent')
+
+    # Проверка согласия на обработку ПДн
+    if not consent:
+        messages.error(request, 'Необходимо согласие на обработку персональных данных.')
+        return redirect('contact')
+
+    if not name or not email or not message:
+        messages.error(request, 'Заполните имя, email и сообщение.')
+        return redirect('contact')
+
+    if '@' not in email or '.' not in email.split('@')[-1]:
+        messages.error(request, 'Проверьте адрес электронной почты.')
+        return redirect('contact')
+
+    if len(name) > 100 or len(email) > 254 or len(message) > 5000:
+        messages.error(request, 'Слишком длинное имя, адрес или сообщение.')
+        return redirect('contact')
+
+    # Сохраняем в базу данных
+    ContactMessage.objects.create(name=name, email=email, message=message)
+
+    # Отправляем уведомление в Telegram (в фоне)
+    send_telegram_notification(name, email, message)
+
+    messages.success(request, 'Сообщение отправлено! Мы ответим вам в ближайшее время.')
     return redirect('contact')
 
 

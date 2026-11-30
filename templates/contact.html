@@ -31,6 +31,12 @@
         <form method="post" action="{% url 'contact_submit' %}">
             {% csrf_token %}
 
+            <!-- ЛОВУШКА ДЛЯ БОТОВ: люди этого поля не видят и не заполняют -->
+            <div class="form-honeypot" aria-hidden="true">
+                <label for="website">Не заполняйте это поле</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-group">
                 <label for="name" class="form-label">Имя *</label>
                 <input type="text" id="name" name="name" required class="form-input">
