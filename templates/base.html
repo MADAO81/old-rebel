@@ -93,7 +93,10 @@
         <hr>
 
         <!-- МЕНЮ -->
-        <nav class="main-nav">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainNav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" id="mainNav">
             <a href="{% url 'index' %}">Главная</a>
             <a href="{% url 'about' %}">О проекте</a>
             <a href="{% url 'history' %}">История</a>
@@ -505,6 +508,31 @@
                 } else {
                     document.documentElement.removeAttribute('data-theme');
                     localStorage.setItem('theme', 'dark');
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        // === БУРГЕР-МЕНЮ ===
+        (function() {
+            var btn = document.getElementById('navToggle');
+            var nav = document.getElementById('mainNav');
+            if (!btn || !nav) return;
+
+            function setOpen(open) {
+                nav.classList.toggle('open', open);
+                btn.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            btn.addEventListener('click', function() {
+                setOpen(!nav.classList.contains('open'));
+            });
+
+            nav.addEventListener('click', function(event) {
+                if (event.target.tagName === 'A') {
+                    setOpen(false);
                 }
             });
         })();
