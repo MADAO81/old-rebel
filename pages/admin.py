@@ -1,11 +1,5 @@
 from django.contrib import admin
-from .models import Bike, ComparisonArticle, ContactMessage, CookieConsent
-
-
-# @admin.register(Bike)
-# class BikeAdmin(admin.ModelAdmin):
-#     list_display = ('name', 'code', 'years')
-#     prepopulated_fields = {'slug': ('name',)}
+from .models import ComparisonArticle, ContactMessage, CookieConsent
 
 
 @admin.register(ComparisonArticle)
