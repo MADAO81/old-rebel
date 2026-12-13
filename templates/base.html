@@ -88,6 +88,15 @@
         </label>
     </div>
 
+    <!-- ЛАЙТБОКС -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр фотографии">
+        <button type="button" class="lightbox-close" aria-label="Закрыть">×</button>
+        <figure class="lightbox-figure">
+            <img id="lightboxImage" src="" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+    </div>
+
     <!-- КНОПКА НАВЕРХ -->
     <button id="backToTop" class="back-to-top" aria-label="Наверх" title="Наверх">↑</button>
 
@@ -573,6 +582,122 @@
             btn.addEventListener('click', function() {
                 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        })();
+    </script>
+
+    <script>
+        // === ЛАЙТБОКС (увеличение фото мотоциклов) ===
+        (function() {
+            var box = document.getElementById('lightbox');
+            if (!box) return;
+
+            var image = document.getElementById('lightboxImage');
+            var caption = document.getElementById('lightboxCaption');
+            var closeBtn = box.querySelector('.lightbox-close');
+            var lastFocus = null;
+
+            function open(src, title, alt) {
+                lastFocus = document.activeElement;
+                image.src = src;
+                image.alt = alt || '';
+                caption.textContent = title || '';
+                box.classList.add('open');
+                box.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('lightbox-open');
+                closeBtn.focus();
+            }
+
+            function close() {
+                box.classList.remove('open');
+                box.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('lightbox-open');
+                image.removeAttribute('src');
+                if (lastFocus && lastFocus.focus) {
+                    lastFocus.focus();
+                }
+            }
+
+            document.addEventListener('click', function(event) {
+                var target = event.target.closest('[data-lightbox]');
+                if (!target) return;
+                event.preventDefault();
+                open(
+                    target.getAttribute('data-lightbox'),
+                    target.getAttribute('data-caption'),
+                    target.getAttribute('alt')
+                );
+            });
+
+            box.addEventListener('click', function(event) {
+                if (event.target === box || event.target === closeBtn) {
+                    close();
+                }
+            });
+
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && box.classList.contains('open')) {
+                    close();
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        // === 3D-НАКЛОН КАРТОЧЕК ===
+        (function() {
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var touch = window.matchMedia('(hover: none)').matches;
+            if (reduced || touch) return;
+
+            var cards = document.querySelectorAll('.bike-card, .home-photo-card');
+            if (!cards.length) return;
+
+            Array.prototype.forEach.call(cards, function(card) {
+                var targetX = 0;
+                var targetY = 0;
+                var currentX = 0;
+                var currentY = 0;
+                var raf = null;
+
+                function render() {
+                    currentX += (targetX - currentX) * 0.15;
+                    currentY += (targetY - currentY) * 0.15;
+
+                    var scale = (targetX === 0 && targetY === 0) ? 1 : 1.02;
+                    card.style.transform =
+                        'perspective(900px) rotateX(' + currentX.toFixed(2) + 'deg) ' +
+                        'rotateY(' + currentY.toFixed(2) + 'deg) scale(' + scale + ')';
+
+                    if (Math.abs(currentX - targetX) > 0.02 || Math.abs(currentY - targetY) > 0.02) {
+                        raf = requestAnimationFrame(render);
+                    } else {
+                        raf = null;
+                    }
+                }
+
+                function start() {
+                    if (!raf) {
+                        raf = requestAnimationFrame(render);
+                    }
+                }
+
+                card.addEventListener('mousemove', function(event) {
+                    var rect = card.getBoundingClientRect();
+                    var px = (event.clientX - rect.left) / rect.width - 0.5;
+                    var py = (event.clientY - rect.top) / rect.height - 0.5;
+                    targetY = px * 12;
+                    targetX = -py * 9;
+                    card.classList.add('tilt-active');
+                    start();
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    targetX = 0;
+                    targetY = 0;
+                    card.classList.remove('tilt-active');
+                    start();
+                });
             });
         })();
     </script>

@@ -26,7 +26,7 @@
     {% if bike.image %}
     <section class="bike-photo-block">
         <div class="bike-photo-wrapper">
-            <img loading="lazy" src="{{ bike.image.url }}" alt="{{ bike.name }}">
+            <img loading="lazy" src="{{ bike.image.url }}" alt="{{ bike.name }}" class="zoomable" data-lightbox="{{ bike.image.url }}" data-caption="{{ bike.name }}">
         </div>
         {% if bike.photo_credit %}
         <p class="bike-photo-credit">{{ bike.photo_credit }}</p>

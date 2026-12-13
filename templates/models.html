@@ -50,7 +50,7 @@
         <div class="bike-card spotlight">
             {% if bike.image %}
                 <div class="bike-card-image">
-                    <img loading="lazy" src="{{ bike.image.url }}" alt="{{ bike.name }}">
+                    <img loading="lazy" src="{{ bike.image.url }}" alt="{{ bike.name }}" class="zoomable" data-lightbox="{{ bike.image.url }}" data-caption="{{ bike.name }}">
                 </div>
             {% else %}
                 <div class="bike-card-image-placeholder">
