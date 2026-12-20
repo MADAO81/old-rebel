@@ -652,6 +652,16 @@
                 open(target);
             });
 
+            document.addEventListener('click', function(event) {
+                var btn = event.target.closest('[data-open-gallery]');
+                if (!btn) return;
+                var scope = btn.closest('[data-gallery]') || document;
+                var first = scope.querySelector('.bike-gallery [data-lightbox]') || scope.querySelector('[data-lightbox]');
+                if (first) {
+                    open(first);
+                }
+            });
+
             box.addEventListener('click', function(event) {
                 if (event.target === box || event.target === closeBtn) {
                     close();

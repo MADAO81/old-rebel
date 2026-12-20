@@ -1017,6 +1017,7 @@ footer .skull-icon {
 }
 
 .bike-photo-wrapper {
+    position: relative;
     border: 2px solid var(--color-red);
     border-radius: 8px;
     overflow: hidden;
@@ -2627,6 +2628,43 @@ body.lightbox-open {
 }
 
 /* === ГАЛЕРЕЯ ФОТО МОДЕЛИ === */
+.bike-gallery[hidden] {
+    display: none;
+}
+
+.bike-photo-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid var(--color-red);
+    color: #fff;
+    font-family: var(--font-impact);
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.bike-gallery-actions {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.bike-gallery-toggle {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 2px solid var(--color-red);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-red);
+    font-family: var(--font-impact);
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
 .bike-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
