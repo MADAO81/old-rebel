@@ -24,3 +24,24 @@ class Bike(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.code})"
+
+
+class BikePhoto(models.Model):
+    bike = models.ForeignKey(
+        Bike,
+        on_delete=models.CASCADE,
+        related_name='photos',
+        verbose_name='Мотоцикл',
+    )
+    image = models.ImageField(upload_to='bikes/gallery/', verbose_name='Фото')
+    thumb = models.ImageField(upload_to='bikes/gallery/thumbs/', blank=True, verbose_name='Миниатюра')
+    caption = models.CharField(max_length=200, blank=True, verbose_name='Подпись')
+    order = models.PositiveIntegerField(default=0, verbose_name='Порядок')
+
+    class Meta:
+        verbose_name = 'Фото модели'
+        verbose_name_plural = 'Фото модели'
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return f"{self.bike.code} — фото {self.order or self.id}"

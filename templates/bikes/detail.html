@@ -22,15 +22,29 @@
         <div class="bike-title-years">{{ bike.years }}</div>
     </section>
 
-    <!-- ФОТО МОДЕЛИ -->
-    {% if bike.image %}
-    <section class="bike-photo-block">
+    <!-- ФОТО МОДЕЛИ И ГАЛЕРЕЯ -->
+    {% if bike.image or bike.photos.all %}
+    <section class="bike-photo-block" data-gallery="bike-{{ bike.id }}">
+        {% if bike.image %}
         <div class="bike-photo-wrapper">
             <img loading="lazy" src="{{ bike.image.url }}" alt="{{ bike.name }}" class="zoomable" data-lightbox="{{ bike.image.url }}" data-caption="{{ bike.name }}">
         </div>
         {% if bike.photo_credit %}
         <p class="bike-photo-credit">{{ bike.photo_credit }}</p>
         {% endif %}
+        {% endif %}
+
+        {% with photos=bike.photos.all %}
+        {% if photos %}
+        <div class="bike-gallery">
+            {% for photo in photos %}
+            <a class="bike-gallery-item" href="{{ photo.image.url }}" data-lightbox="{{ photo.image.url }}" data-caption="{{ bike.name }}{% if photo.caption %} — {{ photo.caption }}{% endif %}">
+                <img loading="lazy" src="{% if photo.thumb %}{{ photo.thumb.url }}{% else %}{{ photo.image.url }}{% endif %}" alt="{{ bike.name }}{% if photo.caption %} — {{ photo.caption }}{% endif %}">
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
     </section>
     {% endif %}
 
