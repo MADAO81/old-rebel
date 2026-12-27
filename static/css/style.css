@@ -1275,6 +1275,19 @@ footer .skull-icon {
     font-style: italic;
 }
 
+.about-photo {
+    margin: 0 0 20px;
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid var(--color-red);
+    box-shadow: 0 0 25px rgba(178, 34, 34, 0.25);
+}
+
 .about-highlight {
     color: var(--color-gold);
     font-style: italic;
