@@ -1247,14 +1247,13 @@ footer .skull-icon {
 }
 
 .about-section-title {
-    color: var(--color-text);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.8rem;
     margin-top: 30px;
     border-bottom: 2px solid var(--color-red);
     padding-bottom: 8px;
-    text-shadow: none;
 }
 
 .about-content {
