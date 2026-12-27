@@ -2857,3 +2857,23 @@ body.lightbox-open {
     .cookie-banner { padding: 14px; }
     .cookie-btn { padding: 9px 18px; font-size: 0.85rem; }
 }
+
+
+/* === ЧЁРНЫЙ КОНТУР У ЗОЛОТИСТЫХ ПОДЗАГОЛОВКОВ === */
+.history-section h3,
+.history-content h4,
+.history-timeline-title,
+.soa-section-title,
+.soa-section-title-hero,
+.soa-heroes-title,
+.sources-section-title,
+.legal-section-title,
+.search-section-title,
+.bike-description-title,
+.about-section-title {
+    text-shadow:
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+}
