@@ -2857,8 +2857,7 @@ body.lightbox-open {
     .cookie-btn { padding: 9px 18px; font-size: 0.85rem; }
 }
 
-
-/* === ЧЁРНЫЙ КОНТУР У ЗОЛОТИСТЫХ ПОДЗАГОЛОВКОВ === */
+/* === ОБВОДКА ЗОЛОТИСТЫХ ПОДЗАГОЛОВКОВ (тёмная — красная, светлая — чёрная) === */
 .history-section h3,
 .history-content h4,
 .history-timeline-title,
@@ -2870,6 +2869,24 @@ body.lightbox-open {
 .search-section-title,
 .bike-description-title,
 .about-section-title {
+    text-shadow:
+        -1px -1px 0 var(--color-red-bright),
+        1px -1px 0 var(--color-red-bright),
+        -1px 1px 0 var(--color-red-bright),
+        1px 1px 0 var(--color-red-bright);
+}
+
+[data-theme="light"] .history-section h3,
+[data-theme="light"] .history-content h4,
+[data-theme="light"] .history-timeline-title,
+[data-theme="light"] .soa-section-title,
+[data-theme="light"] .soa-section-title-hero,
+[data-theme="light"] .soa-heroes-title,
+[data-theme="light"] .sources-section-title,
+[data-theme="light"] .legal-section-title,
+[data-theme="light"] .search-section-title,
+[data-theme="light"] .bike-description-title,
+[data-theme="light"] .about-section-title {
     text-shadow:
         -1px -1px 0 #000,
         1px -1px 0 #000,
