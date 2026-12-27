@@ -19,7 +19,6 @@
     --color-red-hover: #ff6666;
     --color-red-deep: #8b1a1a;
     --color-gold: #c0b090;
-    --color-heading: #e04a4a;
 
     /* Границы */
     --color-border: #2a2c2e;
@@ -680,7 +679,7 @@ footer .skull-icon {
 }
 
 .history-section h3 {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 3px;
     font-size: 1.6rem;
@@ -700,14 +699,14 @@ footer .skull-icon {
 }
 
 .history-content h4 {
-    color: var(--color-heading);
-    font-family: var(--font-impact);
+    color: var(--color-gold);
+    font-family: var(--font-serif);
     font-weight: normal;
     letter-spacing: 1.5px;
-    font-size: 1.3rem;
-    margin: 26px 0 8px;
+    font-size: 1.4rem;
+    margin: 20px 0 5px;
     border-bottom: 1px dotted var(--color-border);
-    padding-bottom: 6px;
+    padding-bottom: 5px;
 }
 
 .history-content strong {
@@ -1087,7 +1086,7 @@ footer .skull-icon {
 }
 
 .bike-description-title {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     margin-top: 0;
@@ -1226,46 +1225,6 @@ footer .skull-icon {
     font-size: 1.05rem;
 }
 
-/* === ПОДЗАГОЛОВКИ ВНУТРИ СТАТЕЙ === */
-.comparison-detail-content h2,
-.bike-description-content h2,
-.blog-detail-content h2,
-.soa-text h2 {
-    color: var(--color-heading);
-    font-family: var(--font-impact);
-    font-weight: normal;
-    letter-spacing: 2px;
-    font-size: 1.7rem;
-    line-height: 1.3;
-    margin: 30px 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--color-heading);
-}
-
-.comparison-detail-content h3,
-.bike-description-content h3,
-.blog-detail-content h3,
-.soa-text h3 {
-    color: var(--color-heading);
-    font-family: var(--font-impact);
-    font-weight: normal;
-    letter-spacing: 1.5px;
-    font-size: 1.3rem;
-    line-height: 1.35;
-    margin: 26px 0 10px;
-}
-
-.comparison-detail-content h4,
-.bike-description-content h4,
-.blog-detail-content h4,
-.soa-text h4 {
-    color: var(--color-heading);
-    font-family: var(--font-serif);
-    font-size: 1.1rem;
-    letter-spacing: 0.5px;
-    margin: 20px 0 8px;
-}
-
 .comparison-detail-back {
     text-align: center;
     margin-top: 40px;
@@ -1288,13 +1247,14 @@ footer .skull-icon {
 }
 
 .about-section-title {
-    color: var(--color-heading);
+    color: var(--color-text);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.8rem;
     margin-top: 30px;
     border-bottom: 2px solid var(--color-red);
     padding-bottom: 8px;
+    text-shadow: none;
 }
 
 .about-content {
@@ -1364,10 +1324,10 @@ footer .skull-icon {
 }
 
 .history-timeline-title {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
-    font-size: 1.55rem;
+    font-size: 1.6rem;
     margin-bottom: 5px;
 }
 
@@ -1439,7 +1399,7 @@ footer .skull-icon {
 }
 
 .sources-section-title {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.4rem;
@@ -1485,15 +1445,13 @@ footer .skull-icon {
 }
 
 .legal-section-title {
-    color: var(--color-heading);
+    color: var(--color-gold);
     border-bottom: 1px solid var(--color-border);
     padding-bottom: 10px;
     margin-top: 30px;
     margin-bottom: 15px;
-    font-family: var(--font-impact);
-    font-weight: normal;
-    letter-spacing: 1px;
-    font-size: 1.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
 }
 
 .legal-text {
@@ -1726,7 +1684,7 @@ footer .skull-icon {
 }
 
 .soa-heroes-title {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.4rem;
@@ -1769,7 +1727,7 @@ footer .skull-icon {
 }
 
 .soa-section-title {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.6rem;
@@ -1777,7 +1735,7 @@ footer .skull-icon {
 }
 
 .soa-section-title-hero {
-    color: var(--color-heading);
+    color: var(--color-gold);
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.6rem;
@@ -2092,7 +2050,6 @@ body:not([data-theme="light"]) .quote-block {
     --color-red-hover: #e53935;
     --color-red-deep: #8b1a1a;
     --color-gold: #8b6f47;
-    --color-heading: #b22222;
 
     --color-border: #d0c8b8;
     --color-border-red: #b22222;
@@ -2354,7 +2311,7 @@ body:not([data-theme="light"]) .quote-block {
     font-family: var(--font-impact);
     letter-spacing: 2px;
     font-size: 1.3rem;
-    color: var(--color-heading);
+    color: var(--color-gold);
     border-bottom: 1px solid var(--color-border);
     padding-bottom: 8px;
     margin-bottom: 15px;
