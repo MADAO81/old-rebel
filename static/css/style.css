@@ -2870,10 +2870,10 @@ body.lightbox-open {
 .bike-description-title,
 .about-section-title {
     text-shadow:
-        -1px -1px 0 var(--color-red-bright),
-        1px -1px 0 var(--color-red-bright),
-        -1px 1px 0 var(--color-red-bright),
-        1px 1px 0 var(--color-red-bright);
+        -1px -1px 0 var(--color-red),
+        1px -1px 0 var(--color-red),
+        -1px 1px 0 var(--color-red),
+        1px 1px 0 var(--color-red);
 }
 
 [data-theme="light"] .history-section h3,
